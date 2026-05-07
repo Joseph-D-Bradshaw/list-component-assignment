@@ -3,7 +3,7 @@ import AddIcon from "../assets/icons/add.svg?react";
 import DocumentBlankIcon from "../assets/icons/document-blank.svg?react";
 import TagIcon from "../assets/icons/tag.svg?react";
 
-interface AizeListItemProps {
+export interface AizeListItemProps {
   title: string;
   description?: string;
   startIcon?: IconName;

@@ -1,8 +1,11 @@
 import "./AizeList.css";
-import type { ReactNode } from "react";
+import type { ReactElement } from "react";
+import type { AizeListItemProps } from "./AizeListItem";
 
 interface AizeListProps {
-  children?: ReactNode;
+  children?:
+    | ReactElement<AizeListItemProps>
+    | ReactElement<AizeListItemProps>[];
 }
 
 export default function AizeList({ children }: AizeListProps) {
