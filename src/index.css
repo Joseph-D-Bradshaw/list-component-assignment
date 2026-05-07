@@ -34,6 +34,7 @@
   --button-background-hover: var(--color-gray-4);
   --button-background-disabled: transparent;
   --button-padding: var(--spacing-2);
+  --button-border-radius: 4px;
 
   --list-gap: var(--spacing-4);
 
