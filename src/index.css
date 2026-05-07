@@ -43,6 +43,7 @@
   --list-item-background-disabled: transparent;
   --list-item-gap: var(--spacing-8);
   --list-item-padding: var(--spacing-8);
+  --list-item-border-radius: 8px;
 }
 
 body {

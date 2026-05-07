@@ -18,16 +18,20 @@ export default function AizeListItem({
   endAction,
   disabled = false,
 }: AizeListItemProps) {
+  const endActionProps = endAction
+    ? { ...endAction, disabled: disabled || endAction?.disabled }
+    : null;
+
   return (
-    <div className="list-item" data-disabled={disabled}>
-      {startIcon ? <AizeIcon icon={startIcon} /> : null}
-      <div>
+    <div className="list-item" data-disabled={disabled} title={description}>
+      {startIcon && <AizeIcon icon={startIcon} />}
+
+      <div className="list-item__text">
         <AizeListItemTitle title={title} />
-        {description ? (
-          <AizeListItemDescription description={description} />
-        ) : null}
+        {description && <AizeListItemDescription description={description} />}
       </div>
-      {endAction ? <AizeButton {...endAction} /> : null}
+
+      {endActionProps && <AizeButton {...endActionProps} />}
     </div>
   );
 }

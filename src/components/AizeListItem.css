@@ -1,9 +1,12 @@
 .list-item {
   display: grid;
+  user-select: none;
   grid-template-columns: auto 1fr auto;
   gap: var(--list-item-gap);
   padding: var(--list-item-padding);
   background: var(--list-item-background);
+  border-radius: var(--list-item-border-radius);
+  align-items: center;
 }
 
 .list-item[data-disabled="false"]:hover {
@@ -33,6 +36,17 @@
   background: var(--button-background-disabled);
   cursor: default;
   pointer-events: none;
+}
+
+.list-item__text {
+  min-width: 0;
+}
+
+.list-item__text .title,
+.list-item__text .description {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .list-item__icon {
