@@ -6,5 +6,5 @@ interface AizeListProps {
 }
 
 export default function AizeList({ children }: AizeListProps) {
-  return <div className="list">{children}</div>;
+  return <ul className="list">{children}</ul>;
 }

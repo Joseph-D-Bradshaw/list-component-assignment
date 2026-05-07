@@ -14,6 +14,7 @@ function App() {
           endAction={{
             icon: "add",
             onClick: () => alert("Edit Meeting Notes"),
+            label: "Edit meeting notes",
           }}
         />
         <AizeListItem
@@ -24,7 +25,7 @@ function App() {
         <AizeListItem
           title="Archive"
           startIcon="tag"
-          endAction={{ icon: "add", onClick: () => alert("Archive clicked") }}
+          endAction={{ icon: "add", onClick: () => alert("Archive clicked"), label: "Archive" }}
           disabled
         />
       </AizeList>

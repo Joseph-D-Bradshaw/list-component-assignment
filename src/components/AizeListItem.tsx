@@ -23,7 +23,12 @@ export default function AizeListItem({
     : null;
 
   return (
-    <div className="list-item" data-disabled={disabled} title={description}>
+    <li
+      className="list-item"
+      data-disabled={disabled}
+      aria-disabled={disabled}
+      title={description}
+    >
       {startIcon && <AizeIcon icon={startIcon} />}
 
       <div className="list-item__text">
@@ -32,16 +37,16 @@ export default function AizeListItem({
       </div>
 
       {endActionProps && <AizeButton {...endActionProps} />}
-    </div>
+    </li>
   );
 }
 
 function AizeListItemTitle({ title }: { title: string }) {
-  return <div className="title">{title}</div>;
+  return <h3 className="title">{title}</h3>;
 }
 
 function AizeListItemDescription({ description }: { description: string }) {
-  return <div className="description">{description}</div>;
+  return <p className="description">{description}</p>;
 }
 
 type IconName = "add" | "document-blank" | "tag";
@@ -59,18 +64,29 @@ interface AizeIconProps {
 function AizeIcon({ icon }: AizeIconProps) {
   const Icon = iconMap[icon];
   if (!Icon) return null;
-  return <Icon className="list-item__icon" />;
+  return <Icon className="list-item__icon" aria-hidden />;
 }
 
 interface AizeButtonProps {
   icon: IconName;
   onClick: () => void;
   disabled?: boolean;
+  label?: string;
 }
 
-function AizeButton({ icon, onClick, disabled = false }: AizeButtonProps) {
+function AizeButton({
+  icon,
+  onClick,
+  disabled = false,
+  label,
+}: AizeButtonProps) {
   return (
-    <button className="list-item__button" onClick={onClick} disabled={disabled}>
+    <button
+      className="list-item__button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={label}
+    >
       <AizeIcon icon={icon} />
     </button>
   );
