@@ -16,10 +16,10 @@ export default function AizeListItem({
   description,
   startIcon,
   endAction,
-  disabled,
+  disabled = false,
 }: AizeListItemProps) {
   return (
-    <div className="list-item">
+    <div className="list-item" data-disabled={disabled}>
       {startIcon ? <AizeIcon icon={startIcon} /> : null}
       <div>
         <AizeListItemTitle title={title} />
@@ -33,11 +33,11 @@ export default function AizeListItem({
 }
 
 function AizeListItemTitle({ title }: { title: string }) {
-  return <div>{title}</div>;
+  return <div className="title">{title}</div>;
 }
 
 function AizeListItemDescription({ description }: { description: string }) {
-  return <div>{description}</div>;
+  return <div className="description">{description}</div>;
 }
 
 type IconName = "add" | "document-blank" | "tag";
@@ -55,17 +55,18 @@ interface AizeIconProps {
 function AizeIcon({ icon }: AizeIconProps) {
   const Icon = iconMap[icon];
   if (!Icon) return null;
-  return <Icon />;
+  return <Icon className="list-item__icon" />;
 }
 
 interface AizeButtonProps {
   icon: IconName;
   onClick: () => void;
+  disabled?: boolean;
 }
 
-function AizeButton({ icon, onClick }: AizeButtonProps) {
+function AizeButton({ icon, onClick, disabled = false }: AizeButtonProps) {
   return (
-    <button onClick={onClick}>
+    <button className="list-item__button" onClick={onClick} disabled={disabled}>
       <AizeIcon icon={icon} />
     </button>
   );

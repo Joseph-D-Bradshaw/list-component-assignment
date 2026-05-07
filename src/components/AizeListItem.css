@@ -1,4 +1,48 @@
 .list-item {
   display: grid;
   grid-template-columns: auto 1fr auto;
+  gap: var(--list-item-gap);
+  padding: var(--list-item-padding);
+  background: var(--list-item-background);
+}
+
+.list-item[data-disabled="false"]:hover {
+  background: var(--list-item-background-hover);
+}
+
+.list-item[data-disabled="true"] {
+  background: var(--list-item-background-disabled);
+}
+
+.list-item__button {
+  background: var(--button-background);
+  padding: var(--button-padding);
+  border: none;
+  border-radius: var(--button-border-radius);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.list-item__button:hover {
+  background: var(--button-background-hover);
+}
+
+.list-item__button:disabled {
+  background: var(--button-background-disabled);
+  cursor: default;
+  pointer-events: none;
+}
+
+.list-item__icon {
+  color: var(--color-icon-primary);
+}
+
+.list-item[data-disabled="true"] .title {
+  color: var(--color-text-disabled);
+}
+
+.list-item[data-disabled="true"] .list-item__icon {
+  color: var(--color-icon-disabled);
 }
